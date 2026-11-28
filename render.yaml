@@ -1,0 +1,24 @@
+# Render Blueprint — creates the backend web service from this repo.
+services:
+  - type: web
+    name: moraine-auth-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 2h
+      # Your Netlify site URL, e.g. https://moraine-login.netlify.app
+      # (comma-separate several origins). Set it in the Render dashboard.
+      - key: CLIENT_ORIGIN
+        sync: false

@@ -1,0 +1,15 @@
+# Netlify reads this file from the repository root.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Single-page app: send every route (e.g. /dashboard) to index.html
+# so React Router can handle it on refresh / direct visits.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

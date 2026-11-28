@@ -1,0 +1,21 @@
+{
+  "name": "moraine-auth-backend",
+  "version": "1.0.0",
+  "description": "Express API for the Moraine login demo (mock credentials, JWT sessions)",
+  "main": "server.js",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

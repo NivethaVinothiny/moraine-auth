@@ -1,0 +1,231 @@
+:root {
+  --pine-900: #0e2620;
+  --pine-800: #14332b;
+  --pine-700: #1d4a3e;
+  --pine-500: #3c7a66;
+  --moss-200: #cfe0d6;
+  --sand-50: #fbf8f2;
+  --sand-100: #f4eee2;
+  --sand-200: #e9dcc3;
+  --sand-300: #d9c7a5;
+  --ink-900: #1b1f1d;
+  --ink-600: #4d5753;
+  --ink-400: #7d8783;
+  --ember-500: #e2683c;
+  --ember-600: #c9532a;
+  --danger-600: #b42318;
+  --danger-50: #fdf0ee;
+  --white: #ffffff;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-card: 0 1px 2px rgba(20, 51, 43, 0.06), 0 18px 48px -18px rgba(20, 51, 43, 0.28);
+  --focus-ring: 0 0 0 3px rgba(226, 104, 60, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-900);
+  background: var(--sand-50);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* ---------- Brand ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pine-800);
+  text-decoration: none;
+}
+
+.brand__icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.brand__tile {
+  color: var(--pine-800);
+}
+
+.brand__peak {
+  fill: var(--sand-200);
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.brand--light {
+  color: var(--sand-100);
+}
+
+.brand--light .brand__tile {
+  color: var(--sand-100);
+}
+
+.brand--light .brand__peak {
+  fill: var(--pine-800);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.btn--primary {
+  padding: 14px 22px;
+  background: var(--pine-800);
+  color: var(--sand-50);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--pine-700);
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--pine-700);
+  border: 1px solid var(--sand-300);
+  font-size: 0.875rem;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--sand-100);
+}
+
+.btn--outline {
+  padding: 9px 16px;
+  background: var(--white);
+  color: var(--pine-800);
+  border: 1px solid var(--sand-300);
+  font-size: 0.9rem;
+}
+
+.btn--outline:hover:not(:disabled) {
+  border-color: var(--ember-500);
+  color: var(--ember-600);
+}
+
+/* ---------- Spinner & loaders ---------- */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(251, 248, 242, 0.35);
+  border-top-color: var(--sand-50);
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner--dark {
+  border-color: rgba(20, 51, 43, 0.2);
+  border-top-color: var(--pine-800);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.screen-loader {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ink-600);
+}
+
+/* ---------- 404 ---------- */
+.not-found {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--pine-800);
+}
+
+.not-found p {
+  color: var(--ink-600);
+  max-width: 34ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

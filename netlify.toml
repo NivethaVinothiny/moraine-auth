@@ -13,3 +13,7 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Prompts for the backend URL when using the "Deploy to Netlify" button
+[template.environment]
+  VITE_API_URL = "Your Render backend URL, e.g. https://moraine-auth-api.onrender.com (no trailing slash)"

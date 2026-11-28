@@ -5,6 +5,11 @@ A complete login flow for **Moraine**, a fictional field-journal app for expedit
 - **Frontend:** React 18 + Vite 5, React Router 6, Axios, plain CSS. Deploys to **Netlify**.
 - **Backend:** Node.js + Express 4, JWT sessions, mock credentials (no database). Deploys to **Render**.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/NivethaVinothiny/moraine-auth)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/NivethaVinothiny/moraine-auth)
+
+Deploy the backend (Render) first, then the frontend (Netlify) — see sections 2–4.
+
 ## Features
 
 - Original brand identity (name, logo, topographic artwork, colour palette)
@@ -110,8 +115,8 @@ Quick API check: `curl http://localhost:5000/api/health`
 ## 2. Deploy the backend to Render (do this first)
 
 1. Push this repo to GitHub.
-2. Go to https://dashboard.render.com → **New +** → **Blueprint**.
-3. Connect your GitHub account and select this repository. Render reads `render.yaml`.
+2. Click the **Deploy to Render** button above (or https://dashboard.render.com → **New +** → **Blueprint**).
+3. Connect your GitHub account and select this repository if asked. Render reads `render.yaml`.
 4. When asked for `CLIENT_ORIGIN`, enter `http://localhost:5173` for now (you'll update it after Netlify).
 5. Click **Apply**. Wait for the deploy to show **Live**.
 6. Copy the service URL, e.g. `https://moraine-auth-api.onrender.com`.
@@ -144,7 +149,7 @@ Do not set `PORT`; Render provides it.
 
 ## 3. Deploy the frontend to Netlify
 
-1. Go to https://app.netlify.com → **Add new site** → **Import an existing project** → **GitHub**.
+1. Click the **Deploy to Netlify** button above — it asks for `VITE_API_URL` directly — or go to https://app.netlify.com → **Add new site** → **Import an existing project** → **GitHub**.
 2. Select this repository. Netlify reads `netlify.toml`, so the fields fill in automatically:
 
    | Setting           | Value              |

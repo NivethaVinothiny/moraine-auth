@@ -2,6 +2,9 @@
 
 A complete login flow for **Moraine**, a fictional field-journal app for expedition teams.
 
+**Live demo:** https://moraine-login.netlify.app  ·  **API:** https://moraine-auth-api.onrender.com/api/health
+(sign in with `demo@moraine.app` / `Summit@2026`; the first request after the API has been idle can take up to a minute while the free Render instance wakes up)
+
 - **Frontend:** React 18 + Vite 5, React Router 6, Axios, plain CSS. Deploys to **Netlify**.
 - **Backend:** Node.js + Express 4, JWT sessions, mock credentials (no database). Deploys to **Render**.
 

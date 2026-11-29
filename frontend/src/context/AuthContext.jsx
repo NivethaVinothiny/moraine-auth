@@ -9,7 +9,7 @@ export function AuthProvider({ children }) {
   const [status, setStatus] = useState(() => (localStorage.getItem(TOKEN_KEY) ? 'checking' : 'guest'));
 
   useEffect(() => {
-    if (status !== 'checking') return;
+    if (status !== 'checking') return undefined;
     let cancelled = false;
     api
       .get('/auth/me')

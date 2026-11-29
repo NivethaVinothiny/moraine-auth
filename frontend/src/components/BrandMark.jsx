@@ -1,12 +1,20 @@
-export default function BrandMark({ light = false }) {
+export default function BrandMark({ compact = false }) {
   return (
-    <span className={`brand ${light ? 'brand--light' : ''}`}>
-      <svg className="brand__icon" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="16" fill="currentColor" className="brand__tile" />
-        <path d="M10 46 L24 24 L32 34 L40 20 L54 46 Z" className="brand__peak" />
-        <circle cx="46" cy="16" r="4" fill="#e2683c" />
+    <span className={`brand ${compact ? 'brand--compact' : ''}`}>
+      <svg className="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="1" y="1" width="46" height="46" rx="14" className="brand__tile" />
+        {/* open diary pages */}
+        <path d="M12 15c4-1.6 8-1.4 12 1v19c-4-2.4-8-2.6-12-1z" className="brand__page" />
+        <path d="M36 15c-4-1.6-8-1.4-12 1v19c4-2.4 8-2.6 12-1z" className="brand__page brand__page--right" />
+        {/* gold brushstroke across the spread */}
+        <path d="M10.5 30.5c6-5.5 13-8.5 27-9.5" className="brand__stroke" />
       </svg>
-      <span className="brand__name">Moraine</span>
+      {!compact && (
+        <span className="brand__text">
+          <span className="brand__name">Canvas Diaries</span>
+          <span className="brand__sub">Studio</span>
+        </span>
+      )}
     </span>
   );
 }

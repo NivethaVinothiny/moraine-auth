@@ -1,7 +1,7 @@
 const DEFAULT_ORIGINS = ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:4173'];
 
 // CLIENT_ORIGIN accepts a comma-separated list, e.g.
-// "https://moraine-login.netlify.app,http://localhost:5173"
+// "https://your-site.netlify.app,http://localhost:5173"
 const parseOrigins = (value) =>
   value
     ? value

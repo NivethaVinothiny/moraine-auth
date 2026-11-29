@@ -1,7 +1,7 @@
 {
-  "name": "moraine-auth-backend",
+  "name": "canvas-diaries-studio-backend",
   "version": "1.0.0",
-  "description": "Express API for the Moraine login demo (mock credentials, JWT sessions)",
+  "description": "Express API for Canvas Diaries Studio (mock auth, JWT sessions, mock studio data)",
   "main": "server.js",
   "type": "module",
   "private": true,

@@ -5,6 +5,6 @@ import { config } from './src/config/env.js';
 const app = createApp();
 
 app.listen(config.port, () => {
-  console.log(`Moraine API listening on port ${config.port}`);
+  console.log(`Canvas Diaries Studio API listening on port ${config.port}`);
   console.log(`Allowed CORS origins: ${config.allowedOrigins.join(', ')}`);
 });

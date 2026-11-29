@@ -9,13 +9,13 @@ export default function ProtectedRoute({ children }) {
     return (
       <div className="screen-loader" role="status">
         <span className="spinner spinner--dark" aria-hidden="true" />
-        <span>Checking your session…</span>
+        <span>Opening your studio…</span>
       </div>
     );
   }
 
   if (status !== 'authenticated') {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   }
 
   return children;

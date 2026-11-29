@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const TOKEN_KEY = 'moraine.token';
+export const TOKEN_KEY = 'cds.token';
 
 const rawBaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 export const API_BASE_URL = rawBaseUrl.replace(/\/+$/, '');
@@ -23,11 +23,11 @@ api.interceptors.request.use((request) => {
  */
 export const parseApiError = (error) => {
   if (error.code === 'ECONNABORTED') {
-    return { message: 'The server took too long to respond. Please try again in a moment.' };
+    return { message: 'The studio server took too long to respond. Please try again in a moment.' };
   }
   if (!error.response) {
     return {
-      message: "We couldn't reach the Moraine server. Check your connection or try again shortly.",
+      message: "We couldn't reach the studio server. Check your connection or try again shortly.",
     };
   }
   const { data, status } = error.response;

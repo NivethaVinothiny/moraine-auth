@@ -5,10 +5,10 @@ export default function NotFound() {
   return (
     <main className="not-found">
       <BrandMark />
-      <h1>Off the map</h1>
-      <p>This trail doesn&rsquo;t lead anywhere. Let&rsquo;s get you back to basecamp.</p>
+      <h1>This page is still a blank canvas</h1>
+      <p>We couldn&rsquo;t find what you were looking for. Let&rsquo;s head back to the studio.</p>
       <Link to="/" className="btn btn--primary">
-        Return to basecamp
+        Back to the studio
       </Link>
     </main>
   );

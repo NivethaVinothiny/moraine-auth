@@ -1,19 +1,19 @@
 // Mock user store — this project intentionally has no database.
-// These are the demo credentials shown in the README.
+// These are the demo credentials shown on the login page and in the README.
 export const users = [
   {
     id: 'usr_01',
-    name: 'Ari Calder',
-    email: 'demo@moraine.app',
-    password: 'Summit@2026',
-    role: 'Expedition Lead',
+    name: 'Isha Raman',
+    email: 'studio@canvasdiaries.com',
+    password: 'Canvas@2026',
+    role: 'Founder & Lead Artist',
   },
   {
     id: 'usr_02',
-    name: 'Noor Ellison',
-    email: 'guide@moraine.app',
-    password: 'Basecamp#88',
-    role: 'Trail Guide',
+    name: 'Kavin Arul',
+    email: 'artist@canvasdiaries.com',
+    password: 'Palette#24',
+    role: 'Mural Artist',
   },
 ];
 

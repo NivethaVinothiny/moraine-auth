@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { config } from './config/env.js';
 import authRoutes from './routes/auth.js';
+import studioRoutes from './routes/studio.js';
 
 export const createApp = () => {
   const app = express();
@@ -17,7 +18,7 @@ export const createApp = () => {
       if (config.allowedOrigins.includes(normalized)) return callback(null, true);
       return callback(null, false);
     },
-    methods: ['GET', 'POST', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     maxAge: 600,
   };
@@ -26,7 +27,7 @@ export const createApp = () => {
   app.use(express.json({ limit: '10kb' }));
 
   app.get('/', (_req, res) => {
-    res.json({ name: 'Moraine API', status: 'ok', docs: '/api/health' });
+    res.json({ name: 'Canvas Diaries Studio API', status: 'ok', docs: '/api/health' });
   });
 
   app.get('/api/health', (_req, res) => {
@@ -34,6 +35,7 @@ export const createApp = () => {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/studio', studioRoutes);
 
   app.use((_req, res) => {
     res.status(404).json({ message: 'Route not found.' });

@@ -1,18 +1,69 @@
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import BrandMark from '../components/BrandMark.jsx';
+import Icon from '../components/Icon.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { parseApiError } from '../api/client.js';
 import { validateEmail, validateLogin, validatePassword } from '../utils/validation.js';
 import '../styles/login.css';
 
-const DEMO = { email: 'demo@moraine.app', password: 'Summit@2026' };
+const DEMO = { email: 'studio@canvasdiaries.com', password: 'Canvas@2026' };
 
-const EyeIcon = ({ open }) => (
-  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
-    <circle cx="12" cy="12" r="3" />
-    {!open && <path d="M4 4l16 16" />}
+// Decorative composition: an invitation, a welcome board and a mural swatch
+const StudioArtwork = () => (
+  <svg className="artwork" viewBox="0 0 520 420" aria-hidden="true">
+    <defs>
+      <linearGradient id="mural" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#d9cdf2" />
+        <stop offset="1" stopColor="#8f7cc0" />
+      </linearGradient>
+      <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#efe8fb" />
+        <stop offset="1" stopColor="#d8ccf0" />
+      </linearGradient>
+    </defs>
+
+    {/* Mural swatch */}
+    <g transform="rotate(-8 140 230)">
+      <rect x="40" y="120" width="200" height="240" rx="14" fill="url(#mural)" />
+      <path d="M40 300c40-30 80-10 120-40s60-60 80-50v150H40z" fill="#6a5a9c" opacity=".55" />
+      <circle cx="190" cy="175" r="26" fill="#f3e6c4" opacity=".9" />
+      <path d="M70 250c20-40 40-50 60-30s30 10 40-10" stroke="#fdfaf4" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".7" />
+    </g>
+
+    {/* Welcome board */}
+    <g transform="translate(34 0) rotate(5 380 220)">
+      <path d="M300 360V180a80 80 0 0 1 160 0v180z" fill="url(#arch)" stroke="#c3a15c" strokeWidth="2" />
+      <path d="M314 356V182a66 66 0 0 1 132 0v174" fill="none" stroke="#c3a15c" strokeWidth="1" opacity=".6" />
+      <text x="380" y="235" textAnchor="middle" className="artwork__script">Welcome</text>
+      <text x="380" y="262" textAnchor="middle" className="artwork__small">WITH LOVE</text>
+      <g fill="#8f7cc0">
+        <circle cx="330" cy="330" r="7" />
+        <circle cx="345" cy="340" r="5" opacity=".7" />
+        <circle cx="430" cy="330" r="7" />
+        <circle cx="416" cy="340" r="5" opacity=".7" />
+      </g>
+    </g>
+
+    {/* Invitation card */}
+    <g transform="rotate(-2 255 260)">
+      <rect x="185" y="150" width="150" height="210" rx="6" fill="#fffdf8" stroke="#e6dcc6" />
+      <rect x="196" y="161" width="128" height="188" rx="3" fill="none" stroke="#c3a15c" strokeWidth="1.4" />
+      <rect x="201" y="166" width="118" height="178" rx="2" fill="none" stroke="#c3a15c" strokeWidth=".6" />
+      <path d="M260 196c-8-12-22-10-22 2 0 10 12 16 22 26 10-10 22-16 22-26 0-12-14-14-22-2z" fill="#d9cdf2" stroke="#8f7cc0" strokeWidth="1" />
+      <text x="260" y="262" textAnchor="middle" className="artwork__monogram">A &amp; R</text>
+      <line x1="225" y1="276" x2="295" y2="276" stroke="#c3a15c" strokeWidth=".8" />
+      <text x="260" y="296" textAnchor="middle" className="artwork__small">12 · 12 · 2026</text>
+      <text x="260" y="312" textAnchor="middle" className="artwork__small">CHENNAI</text>
+    </g>
+
+    {/* Brushstroke + paint dots */}
+    <path d="M60 395c90-30 210-36 400-20" stroke="#c3a15c" strokeWidth="5" strokeLinecap="round" fill="none" opacity=".75" />
+    <g>
+      <circle cx="430" cy="62" r="12" fill="#c3a15c" opacity=".85" />
+      <circle cx="458" cy="86" r="8" fill="#8f7cc0" />
+      <circle cx="432" cy="98" r="6" fill="#d9cdf2" />
+    </g>
   </svg>
 );
 
@@ -61,8 +112,12 @@ export default function Login() {
     }
   };
 
+  // Validate on blur only once the user has typed something. Flagging an
+  // untouched empty field on blur would shift the layout mid-click (for
+  // example when pressing "Use demo" right after the page loads).
   const handleBlur = (event) => {
     const { name, value } = event.target;
+    if (!value && !touched[name]) return;
     setTouched((prev) => ({ ...prev, [name]: true }));
     setErrors((prev) => ({ ...prev, [name]: validators[name](value) }));
   };
@@ -95,61 +150,37 @@ export default function Login() {
     } catch (error) {
       const parsed = parseApiError(error);
       setServerError(parsed.message);
-      const fieldErrors = parsed.fieldErrors || {};
-      // Mark the offending field so it is visually highlighted
       const highlighted = {};
-      Object.entries(fieldErrors).forEach(([field, msg]) => {
+      Object.entries(parsed.fieldErrors || {}).forEach(([field, msg]) => {
         highlighted[field] = typeof msg === 'string' ? msg : ' ';
       });
       setErrors(highlighted);
-      if (fieldErrors.password) passwordRef.current?.select();
-      else if (fieldErrors.email) emailRef.current?.focus();
+      if (highlighted.password) passwordRef.current?.select();
+      else if (highlighted.email) emailRef.current?.focus();
       setSubmitting(false);
     }
   };
 
-  const fieldState = (name) => (errors[name] ? 'field field--error' : 'field');
+  const fieldClass = (name) => (errors[name] ? 'field field--error' : 'field');
 
   return (
     <main className="login">
-      <section className="login__story" aria-hidden="true">
-        <BrandMark light />
-        <div className="story__copy">
-          <p className="story__eyebrow">Field journals for teams who explore</p>
-          <h2 className="story__title">
-            Every route,
+      <section className="login__gallery" aria-hidden="true">
+        <BrandMark />
+        <div className="gallery__copy">
+          <p className="eyebrow">Invitations · Murals · Welcome boards · Event art</p>
+          <h2>
+            Where every celebration
             <br />
-            every ridge,
-            <br />
-            <em>remembered.</em>
+            begins with a <em>brushstroke.</em>
           </h2>
-          <p className="story__body">
-            Moraine keeps your expedition notes, elevation logs and crew check-ins in one quiet place — even when the
-            signal drops.
-          </p>
         </div>
-        <svg className="story__contours" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
-          {Array.from({ length: 11 }).map((_, i) => (
-            <ellipse
-              key={i}
-              cx="420"
-              cy="470"
-              rx={60 + i * 42}
-              ry={38 + i * 30}
-              transform={`rotate(${-18 + i * 2} 420 470)`}
-            />
-          ))}
-        </svg>
-        <div className="story__stats">
-          <div>
-            <strong>4,812 m</strong>
-            <span>logged this week</span>
-          </div>
-          <div>
-            <strong>37</strong>
-            <span>crews in the field</span>
-          </div>
-        </div>
+        <StudioArtwork />
+        <ul className="gallery__crafts">
+          <li>Hand-painted</li>
+          <li>Made to order</li>
+          <li>Since 2019</li>
+        </ul>
       </section>
 
       <section className="login__panel">
@@ -157,23 +188,23 @@ export default function Login() {
           <BrandMark />
         </div>
 
-        <form className="card" onSubmit={handleSubmit} noValidate aria-describedby={serverError ? 'form-error' : undefined}>
-          <header className="card__header">
-            <h1>Welcome back to basecamp</h1>
-            <p>Sign in to pick up where your crew left off.</p>
+        <form className="login-card" onSubmit={handleSubmit} noValidate aria-describedby={serverError ? 'form-error' : undefined}>
+          <header className="login-card__header">
+            <span className="login-card__flourish" aria-hidden="true">
+              <Icon name="sparkle" size={18} />
+            </span>
+            <h1>Welcome back to the studio</h1>
+            <p>Sign in to manage your commissions, clients and creative calendar.</p>
           </header>
 
           {serverError && (
             <div id="form-error" className="alert" role="alert">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7.5v5.5M12 16.5h.01" />
-              </svg>
+              <Icon name="alert" size={18} strokeWidth={2} />
               <span>{serverError}</span>
             </div>
           )}
 
-          <div className={fieldState('email')}>
+          <div className={fieldClass('email')}>
             <label htmlFor="email">Email address</label>
             <input
               ref={emailRef}
@@ -182,7 +213,7 @@ export default function Login() {
               type="email"
               inputMode="email"
               autoComplete="email"
-              placeholder="you@crew.com"
+              placeholder="you@studio.com"
               value={values.email}
               onChange={handleChange}
               onBlur={handleBlur}
@@ -197,7 +228,7 @@ export default function Login() {
             )}
           </div>
 
-          <div className={fieldState('password')}>
+          <div className={fieldClass('password')}>
             <label htmlFor="password">Password</label>
             <div className="field__control">
               <input
@@ -222,7 +253,7 @@ export default function Login() {
                 aria-pressed={showPassword}
                 aria-controls="password"
               >
-                <EyeIcon open={showPassword} />
+                <Icon name={showPassword ? 'eye' : 'eyeOff'} size={20} />
               </button>
             </div>
             {errors.password?.trim() && (
@@ -232,10 +263,10 @@ export default function Login() {
             )}
           </div>
 
-          <button type="submit" className="btn btn--primary" disabled={submitting}>
+          <button type="submit" className="btn btn--primary btn--block" disabled={submitting}>
             {submitting ? (
               <>
-                <span className="spinner" aria-hidden="true" /> Signing in…
+                <span className="spinner" aria-hidden="true" /> Opening your studio…
               </>
             ) : (
               'Sign in'
@@ -243,8 +274,8 @@ export default function Login() {
           </button>
 
           {slowServer && (
-            <p className="card__notice" role="status">
-              Waking up the server — the first request on free hosting can take up to a minute.
+            <p className="login-card__notice" role="status">
+              Waking up the studio server — the first request on free hosting can take up to a minute.
             </p>
           )}
 
@@ -254,13 +285,13 @@ export default function Login() {
               <code>{DEMO.email}</code>
               <code>{DEMO.password}</code>
             </div>
-            <button type="button" className="btn btn--ghost" onClick={fillDemo} disabled={submitting}>
+            <button type="button" className="btn btn--outline btn--sm" onClick={fillDemo} disabled={submitting}>
               Use demo
             </button>
           </div>
         </form>
 
-        <p className="login__footnote">A portfolio demo with mock credentials. No real accounts are stored.</p>
+        <p className="login__footnote">A portfolio demo with mock credentials and sample data.</p>
       </section>
     </main>
   );
